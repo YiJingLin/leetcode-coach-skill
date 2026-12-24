@@ -24,29 +24,30 @@ Suggest 2-3 problems from the list, in order, with a short reason for each.
 
 ## Format
 
-Use one code block, under 35 characters wide. This example is for an
-intermediate user who is weak at two pointers and has solved 217:
+Use markdown lists, not a code block, so every problem is a link. Follow the
+link rules in `SKILL.md`. This example is for an intermediate user who is weak
+at two pointers and has solved 217:
 
-```
-SIMILAR TO: 1. Two Sum
-
-EASY
- 653 Two Sum IV (tree + set)
- 217 Contains Duplicate (seen)
- 219 Contains Duplicate II (index)
-MEDIUM
- 167 Two Sum II (two pointers)
-  15 3Sum (fix one, find two)
- 560 Subarray Sum = K (prefix map)
-HARD
- 327 Count of Range Sum
-1074 Submatrices Sum to Target
-
-DO NEXT
-1. 167  learn the pointer move
-2.  15  build on it
-3. 560  revisit hash maps
-```
+> **Similar to [1. Two Sum](https://leetcode.com/problems/two-sum/)**
+>
+> **Easy**
+> - [653. Two Sum IV](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/): tree + set
+> - [217. Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) (seen)
+> - [219. Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/): compare indexes
+>
+> **Medium**
+> - [167. Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/): two pointers
+> - [15. 3Sum](https://leetcode.com/problems/3sum/): fix one, find two
+> - [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): prefix map
+>
+> **Hard**
+> - [327. Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/): prefix sums in a range
+> - [1074. Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/): 560 in 2D
+>
+> **Do next**
+> 1. [167](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/): learn the pointer move
+> 2. [15](https://leetcode.com/problems/3sum/): build on it
+> 3. [560](https://leetcode.com/problems/subarray-sum-equals-k/): revisit hash maps
 
 End by asking which one they want to start. If they pick one, switch to
 `modes/solve.md`.

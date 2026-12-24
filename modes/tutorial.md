@@ -42,6 +42,7 @@ ask for the complexity before they code.
   window, use a sum with negative numbers.
 - In step 4, if they want to work through it, run the practice problem with the steps and hint ladder in
   `modes/solve.md`, in the style they're using.
+- Link the practice and fresh problems.
 - The fresh problem in step 5 must not name its pattern. Finding it is the
   exercise.
 - If they breeze through a step, merge the next two. If they struggle, use a

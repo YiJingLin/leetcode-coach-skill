@@ -112,6 +112,16 @@ the config can't be saved, ask for the location again next session.
 - Use their preferred programming language for all code.
 - Keep diagrams in code blocks, under 35 characters wide.
 
+**Problem links**
+- Whenever you recommend a problem, link it:
+  `[167. Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)`.
+- Put links outside code blocks, where they can't be clicked.
+- The URL uses the full official title, which can differ from a short name. If
+  you aren't sure of it, look it up; `https://leetcode.doocs.org/en/lc/167/`
+  shows the title, difficulty and LeetCode link for a problem number.
+- If you still can't confirm it, give the number and title without a link.
+  Never guess a URL.
+
 ## 4. References
 
 Read these only when a step needs them:

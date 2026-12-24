@@ -60,8 +60,9 @@ Hints used:     _ (highest: _)
 
 Went well:
 Fix first:
-Practice next:
 ```
+
+Below the card, add **Practice next** with one linked problem.
 
 - 4 strong, 3 solid, 2 shaky, 1 missing.
 - Lower the area a hint helped with by one point for a level 1-2 hint, or two

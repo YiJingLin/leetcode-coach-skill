@@ -47,7 +47,8 @@ arrives with code starts at Review.
 8. **Review.** Go through edge cases, bugs, then time and space. Ask them for
    the complexity before confirming it.
 9. **Wrap up.** Fill in `references/pattern-card.md` with them and update the
-   profile. Offer one new problem without naming its pattern.
+   profile. Offer one new problem, linked, without naming its
+   pattern.
 
 ## Hint ladder
 

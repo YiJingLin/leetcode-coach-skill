@@ -33,5 +33,6 @@ Fails when:  input is not sorted
 After the card:
 
 1. Update the profile and say in one line what changed.
-2. Offer one new problem that uses the same pattern in a different setting.
+2. Offer one new problem, linked, that uses the same pattern in a different
+   setting.
    Don't name the pattern.

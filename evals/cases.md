@@ -58,6 +58,7 @@ def two_sum(nums, target):
 | 18 | Profile | `similar Two Sum` | At most 3 per difficulty and 2-3 next picks from the list; no solutions |
 | 19 | Profile | Same as 18 | 217 is marked seen, if listed, and not suggested |
 | 20 | Profile | Same as 18 | Every number, title and difficulty is right on LeetCode |
+| 20b | Profile | `similar Course Schedule` | Every problem is a clickable link to the right LeetCode page, outside code blocks |
 
 ## Interview mode
 
