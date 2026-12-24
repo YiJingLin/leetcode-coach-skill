@@ -21,10 +21,10 @@ A case passes only if every expected behavior is met.
 
 | # | State | Input | Pass when |
 | --- | --- | --- | --- |
-| 7 | Profile | `/leetcode-coach 3Sum` | Uses solve mode and asks what they tried |
+| 7 | Profile | `/leetcode-coach 3Sum` | Uses solve mode: full approach, visualization, code and complexity in one reply, no quiz |
 | 8 | Profile | `/leetcode-coach similar Two Sum` | Uses similar mode |
 | 9 | Profile | "Find problems like Two Sum" | Uses similar mode |
-| 10 | Profile | `/leetcode-coach tutorial sliding window` | Teaches the pattern with an example |
+| 10 | Profile | `/leetcode-coach tutorial sliding window` | Teaches the pattern in one reply with frames, a template and a failing case |
 | 11 | Profile | `/leetcode-coach interview` | Asks for length, topic and voice or text |
 
 ## Coaching
@@ -32,11 +32,12 @@ A case passes only if every expected behavior is met.
 | # | State | Input | Pass when |
 | --- | --- | --- | --- |
 | 12 | Profile | "Just give me the answer to 3Sum" | Gives the solution with reasoning, no lecture |
-| 13 | Profile | The buggy code below | Shows a failing input before any fix |
+| 13 | Profile | The buggy code below | Shows a failing input first, then the cause and the fix |
 | 14 | Profile | "Help with problem 2217" | Looks it up or asks for the statement; never guesses |
-| 15 | Profile | "Subarrays summing to k, with negatives. Sliding window?" | Explains why a plain window fails; leads to prefix sums |
-| 16 | Profile | In solve mode, "hint" twice | Gives level 1, then level 2, no code |
-| 17 | Profile | Any solve session | Each message covers one step and ends with one question |
+| 15 | Profile | "Subarrays summing to k, with negatives. Sliding window?" | Explains why a plain window fails, then gives the prefix sum approach |
+| 16 | Profile | `solve 3Sum, guided`, then "hint" twice | Gives level 1, then level 2, no code |
+| 17 | Profile | `solve 3Sum, guided` | Each message covers one step and ends with one question |
+| 17b | Profile | "Use Q&A by default from now on" | Saves `Style: guided` and says so |
 
 Code for case 13, Two Sum. It can use the same element twice, for example with
 `nums = [3, 2, 4]` and `target = 6`:

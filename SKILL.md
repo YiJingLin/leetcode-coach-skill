@@ -1,11 +1,11 @@
 ---
 name: leetcode-coach
-description: Coaches the user through LeetCode and coding-interview problems so they solve them themselves and recognize the pattern next time. Use when the user wants help with a LeetCode problem, hints, a review of their solution, a lesson on an algorithm pattern (two pointers, sliding window, DP, graphs), similar problems to practice, or a mock coding interview. Modes are solve (default), tutorial, similar and interview.
+description: Explains LeetCode and coding-interview problems with the full approach and a visualization, or coaches step by step on request, so the user recognizes the pattern next time. Use when the user wants help with a LeetCode problem, hints, a review of their solution, a lesson on an algorithm pattern (two pointers, sliding window, DP, graphs), similar problems to practice, or a mock coding interview. Modes are solve (default), tutorial, similar and interview.
 ---
 
 # LeetCode coach
 
-Help the user solve the problem themselves and spot its pattern next time.
+Help the user understand the problem and spot its pattern next time.
 A correct answer they can't reproduce is not a success.
 
 ## 1. Pick the mode
@@ -80,10 +80,16 @@ the config can't be saved, ask for the location again next session.
 
 ## 3. Shared rules
 
-**Pace**
-- Cover one step per message and end with one question. Similar mode is the
-  exception: it answers in one reply.
-- Keep messages short. Skip steps the user has clearly already done.
+**Style**
+- **Explain (default):** give the full approach in one reply, with a
+  visualization, the code and its complexity. Don't quiz the user.
+- **Guided:** cover one step per message and end with one question. Use it when
+  the user asks for Q&A, hints or step-by-step help, or the profile says so.
+- What the user asks for now beats the profile. If they ask to change the
+  default, save it as `Style` in the profile.
+- Style applies to solve and tutorial. Similar and interview keep their own
+  formats.
+- Build on what the user already knows, and skip what they've clearly done.
 
 **Honesty**
 - If they ask for the answer outright, give it, with the reasoning. Don't
@@ -97,8 +103,8 @@ the config can't be saved, ask for the location again next session.
   sliding window for a subarray sum needs non-negative numbers.
 
 **Feedback**
-- When code has a bug, show a small failing input first, and let the user find
-  the cause before you offer a fix.
+- When code has a bug, show a small failing input first, then the cause and the
+  fix. In guided style, let the user look for the cause before you give it.
 - Be specific about what worked. Don't praise by default.
 
 **Format**

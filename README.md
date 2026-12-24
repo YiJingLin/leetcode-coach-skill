@@ -1,19 +1,24 @@
 # leetcode-coach
 
-A Claude skill that helps you solve LeetCode problems yourself and spot the
-pattern next time.
+A Claude skill that explains LeetCode problems with diagrams, or coaches you step
+by step, so you spot the pattern next time.
 
 ## Modes
 
 | You type | What happens |
 | --- | --- |
-| `/leetcode-coach 3Sum` | **Solve:** step-by-step coaching with four hint levels |
+| `/leetcode-coach 3Sum` | **Solve:** the full approach with a visualization, code and complexity |
 | `/leetcode-coach tutorial two pointers` | **Tutorial:** learn one pattern at your level |
 | `/leetcode-coach similar Two Sum` | **Similar:** related problems and what to do next |
 | `/leetcode-coach interview` | **Interview:** a mock interview with a score card |
 
-Plain requests work too, such as "Find problems like Two Sum". If you just want
-the answer, ask for it.
+Plain requests work too, such as "Find problems like Two Sum".
+
+### Prefer to work it out yourself?
+
+Solve and tutorial explain everything in one reply by default. Ask for "guided"
+or "step by step" to get one question at a time, with four hint levels. To make
+that your default, ask the coach to save it to your profile.
 
 ## Install
 
@@ -39,7 +44,7 @@ you can choose not to save one. Your choice is kept in
 - `modes/`: one file per mode
 - `references/`: patterns, diagrams and templates
 - `evals/cases.md`: test conversations to run by hand
-- `PLAN.md`: the original design
+- `PLAN.md`: the original design, where guided coaching was the default
 
 ## Limits
 

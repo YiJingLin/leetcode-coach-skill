@@ -1,10 +1,32 @@
 # Solve mode
 
-Guide the user from the problem to their own working solution. Send one step
-per message and end each with one question. Start at the first step they
-haven't done: someone who arrives with code starts at Review.
+Use explain style unless the user or their profile asks for guided style. The
+user can switch at any time.
 
-## Steps
+## Explain style (default)
+
+Cover all of this in one reply:
+
+1. **Problem.** One or two sentences in your own words. If they shared an idea,
+   say whether it holds and build on it.
+2. **Approach.** The reasoning in order, from what they know or the brute force
+   to the key insight. Say why it works, not only what to do.
+3. **Visualization.** Trace a small example in 3-6 frames, or a grid or tree if
+   that fits better. Start from `references/visuals.md`, and check every frame
+   against the algorithm.
+4. **Code.** A complete solution in their language.
+5. **Cost and edge cases.** Time, space and the inputs that break it.
+6. **Recognize it next time.** The clue, and when the pattern fails. Check
+   `references/patterns.md`.
+
+Don't end with a quiz. When they say they've got it, offer the pattern card and
+update the profile. Record the hint level as `-`, since none was used.
+
+## Guided style (on request)
+
+Lead the user to their own working solution. Send one step per message and end
+each with one question. Start at the first step they haven't done: someone who
+arrives with code starts at Review.
 
 1. **Check in.** Confirm the language if the profile doesn't say, and ask what
    they've tried.
@@ -29,7 +51,8 @@ haven't done: someone who arrives with code starts at Review.
 
 ## Hint ladder
 
-Start at level 1 and go up one level at a time, only when they ask or stay
+Use this in guided style, in interviews, or whenever the user asks for a hint
+instead of the full approach. Start at level 1 and go up one level at a time, only when they ask or stay
 stuck after trying. Say which level you're giving.
 
 | Level | Give | Example for Two Sum |
@@ -44,10 +67,12 @@ level used in the profile.
 
 ## Special cases
 
-- **"Just give me the answer":** give the solution, why it works and its
-  complexity. Then offer, once, to go through a similar problem.
+- **"Just give me the answer":** lead with the code, then briefly why it works
+  and its complexity.
 - **Buggy code:** give the smallest input that fails, with expected and actual
-  output. Ask them to trace it. Fix it for them only if they ask or stay stuck.
-- **Working but slow code:** say it is correct first, then return to step 4.
+  output, then the cause and the fix. In guided style, ask them to trace it
+  first, and fix it only if they ask or stay stuck.
+- **Working but slow code:** say it is correct first, then show which work it
+  repeats and how to remove it.
 - **A different valid approach:** follow theirs. Mention yours at review.
 - **Frustration:** shorten the step, move up a hint level, or offer the answer.

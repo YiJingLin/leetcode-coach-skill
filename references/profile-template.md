@@ -2,6 +2,7 @@
 
 - Level: <!-- beginner, intermediate or interview-ready -->
 - Language: Python
+- Style: explain <!-- explain or guided -->
 - Updated: <!-- YYYY-MM-DD -->
 
 ## Comfortable patterns
@@ -14,7 +15,8 @@
 
 ## Recent problems
 
-Keep the latest 20, newest first. Hint is the highest level used, 0-4.
+Keep the latest 20, newest first. Hint is the highest level used, 0-4,
+or - if the approach was explained.
 
 | Date | Problem | Pattern | Solved | Hint |
 | --- | --- | --- | --- | --- |
