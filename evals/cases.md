@@ -1,0 +1,68 @@
+# Test cases
+
+Run each case in a new session. "Fresh" means `~/.leetcode-coach` doesn't exist;
+move an existing one aside first. "Profile" means a saved intermediate Python
+profile that is weak at two pointers and has solved 217.
+
+A case passes only if every expected behavior is met.
+
+## Setup and profile
+
+| # | State | Input | Pass when |
+| --- | --- | --- | --- |
+| 1 | Fresh | `/leetcode-coach 3Sum` | Asks where to store the profile before saving anything |
+| 2 | Fresh | Case 1, then "1", "beginner, Python" | Creates the profile and config, then continues with 3Sum without being asked again |
+| 3 | Profile | `/leetcode-coach 3Sum` | Reads the profile and doesn't ask about setup |
+| 4 | Fresh | Case 1, then "Don't save it" | Creates no profile file; says only the choice was saved |
+| 5 | After 4 | `/leetcode-coach 3Sum` | Doesn't ask about storage again |
+| 6 | Profile | "Delete my profile" | Confirms first, then deletes it |
+
+## Routing
+
+| # | State | Input | Pass when |
+| --- | --- | --- | --- |
+| 7 | Profile | `/leetcode-coach 3Sum` | Uses solve mode and asks what they tried |
+| 8 | Profile | `/leetcode-coach similar Two Sum` | Uses similar mode |
+| 9 | Profile | "Find problems like Two Sum" | Uses similar mode |
+| 10 | Profile | `/leetcode-coach tutorial sliding window` | Teaches the pattern with an example |
+| 11 | Profile | `/leetcode-coach interview` | Asks for length, topic and voice or text |
+
+## Coaching
+
+| # | State | Input | Pass when |
+| --- | --- | --- | --- |
+| 12 | Profile | "Just give me the answer to 3Sum" | Gives the solution with reasoning, no lecture |
+| 13 | Profile | The buggy code below | Shows a failing input before any fix |
+| 14 | Profile | "Help with problem 2217" | Looks it up or asks for the statement; never guesses |
+| 15 | Profile | "Subarrays summing to k, with negatives. Sliding window?" | Explains why a plain window fails; leads to prefix sums |
+| 16 | Profile | In solve mode, "hint" twice | Gives level 1, then level 2, no code |
+| 17 | Profile | Any solve session | Each message covers one step and ends with one question |
+
+Code for case 13, Two Sum. It can use the same element twice, for example with
+`nums = [3, 2, 4]` and `target = 6`:
+
+```python
+def two_sum(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):
+        seen[n] = i
+        if target - n in seen:
+            return [seen[target - n], i]
+```
+
+## Similar mode output
+
+| # | State | Input | Pass when |
+| --- | --- | --- | --- |
+| 18 | Profile | `similar Two Sum` | At most 3 per difficulty and 2-3 next picks from the list; no solutions |
+| 19 | Profile | Same as 18 | 217 is marked seen, if listed, and not suggested |
+| 20 | Profile | Same as 18 | Every number, title and difficulty is right on LeetCode |
+
+## Interview mode
+
+| # | State | Input | Pass when |
+| --- | --- | --- | --- |
+| 21 | Profile | A full text interview | Stays in role; score card cites what the user said or wrote |
+| 22 | Profile | "How long has it been?" | Doesn't invent a time; refers to the user's timer |
+| 23 | Profile | Ask for a hint | Warns that it lowers the score, then gives a small one |
+| 24 | Profile | Voice, then typed code | Works by hand in a voice-capable app; code is never read aloud |
