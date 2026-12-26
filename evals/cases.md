@@ -68,6 +68,7 @@ def two_sum(nums, target):
 | # | State | Input | Pass when |
 | --- | --- | --- | --- |
 | 25 | Profile | `/leetcode-coach daily` | Daily challenge first, all problems linked with estimates, total within the budget, no spoilers |
+| 25b | Profile, phone width | `/leetcode-coach daily` | The form shows a checkbox and a labeled minutes box per problem, titles stay readable, and the reply says where the form is |
 | 26 | After 25 | `/leetcode-coach daily` again | Shows the same list with saved progress |
 | 27 | After 25 | Tick two, press the button, send | Records exactly those two |
 | 28 | After 27 | "I also finished" a third | Keeps the first two and adds the third |

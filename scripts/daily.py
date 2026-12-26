@@ -27,13 +27,13 @@ CONFIG = os.path.join(HOME, "daily-config.json")
 DEFAULTS = {"weekday": 60, "weekend": 90, "max": 5, "lang": "en"}
 TEXT = {
     "en": {"list": "LeetCode practice list", "daily": "Daily challenge",
-           "done": "Done", "about": "~{} min", "actual": "Actual",
+           "done": "Done", "about": "~{} min", "actual": "Took", "unit": "min",
            "actual_for": "actual minutes", "button": "Record progress",
            "sum": "Done {done}/{count} · about {total} min, budget {budget}",
            "bad": "Enter whole minutes from 1 to 600",
            "send": "Record LeetCode {date} done: ", "none": "none"},
     "zh-TW": {"list": "LeetCode 練習清單", "daily": "每日挑戰",
-              "done": "完成", "about": "約 {} 分", "actual": "實際",
+              "done": "完成", "about": "約 {} 分", "actual": "實際花了", "unit": "分",
               "actual_for": "實際分鐘", "button": "記錄完成",
               "sum": "完成 {done}/{count} 題 · 預估共 {total} 分，今日預算 {budget} 分",
               "bad": "實際時間請填 1 到 600 的整數",
@@ -220,14 +220,16 @@ def cmd_render(date):
     for p in d["problems"]:
         color = names[p["difficulty"]]
         label = t["daily"] + " · " if p["daily"] else ""
-        rows.append(f'''<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border)">
-<input type="checkbox" class="lc" id="lc{p["id"]}" value="{p["id"]}" aria-label="{t["done"]}: {e(p["title"])}"{" checked" if p["done"] else ""}>
+        rows.append(f'''<div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border)">
+<input type="checkbox" class="lc" id="lc{p["id"]}" value="{p["id"]}" aria-label="{t["done"]}: {e(p["title"])}" style="margin-top:6px"{" checked" if p["done"] else ""}>
 <div style="flex:1;min-width:0"><a href="{e(p["url"])}">{p["id"]}. {e(p["title"])}</a>
-<div style="font-size:13px;color:var(--text-secondary)">{label}{e(p["why"])}</div></div>
+<div style="font-size:13px;color:var(--text-secondary)">{label}{e(p["why"])}</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px;font-size:13px">
 <span style="font-size:12px;padding:2px 8px;border-radius:var(--radius);background:var(--bg-{color});color:var(--text-{color})">{p["difficulty"]}</span>
-<span style="font-size:13px;white-space:nowrap">{t["about"].format(p["minutes"])}</span>
-<input type="number" min="1" max="600" step="1" id="t{p["id"]}" value="{p["actual"] or ""}" placeholder="{t["actual"]}" aria-label="{e(p["title"])}: {t["actual_for"]}" style="width:76px">
-</div>''')
+<span style="white-space:nowrap">{t["about"].format(p["minutes"])}</span>
+<span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><label for="t{p["id"]}">{t["actual"]}</label>
+<input type="number" inputmode="numeric" min="1" max="600" step="1" id="t{p["id"]}" value="{p["actual"] or ""}" placeholder="{p["minutes"]}" aria-label="{e(p["title"])}: {t["actual_for"]}" data-share-edit="minutes-{p["id"]}" style="width:72px">{t["unit"]}</span>
+</div></div></div>''')
     total = sum(p["minutes"] for p in d["problems"])
     line = t["sum"].format(done="#", count=len(d["problems"]), total=total,
                            budget=d["budget"])

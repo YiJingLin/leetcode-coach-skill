@@ -50,7 +50,12 @@ profile, assume an intermediate level.
    If the script refuses, fix what it names and save again.
 6. Show it. If an inline HTML widget tool such as `show_widget` is available,
    load its instructions if it has any, then pass it the output of
-   `daily.py render <date>` unchanged. Otherwise, write one line per problem:
+   `daily.py render <date>` unchanged. It is a form with a checkbox and a box
+   for actual minutes per problem. It can start folded, so say in your reply
+   that it is there and may need a tap to open. The labels follow the `lang`
+   setting; if that isn't the user's language, set it first with
+   `daily.py config lang=...`. Without a widget tool, or if they can't see the
+   form, write one line per problem:
    `- [ ] [319. Bulb Switcher](https://leetcode.com/problems/bulb-switcher/) · Medium · ~20 min`
 7. Close with the total and the budget in a sentence, and how to record:
    tick, press the button and send the message, or just reply with the numbers.
