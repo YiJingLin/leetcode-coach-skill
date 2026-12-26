@@ -1,6 +1,6 @@
 ---
 name: leetcode-coach
-description: Explains LeetCode and coding-interview problems with the full approach and a visualization, or coaches step by step on request, so the user recognizes the pattern next time. Use when the user wants help with a LeetCode problem, hints, a review of their solution, a lesson on an algorithm pattern (two pointers, sliding window, DP, graphs), similar problems to practice, or a mock coding interview. Modes are solve (default), tutorial, similar and interview.
+description: Explains LeetCode and coding-interview problems with the full approach and a visualization, or coaches step by step on request, so the user recognizes the pattern next time. Use when the user wants help with a LeetCode problem, hints, a review of their solution, a lesson on an algorithm pattern (two pointers, sliding window, DP, graphs), similar problems to practice, a daily practice list with progress tracking, or a mock coding interview. Modes are solve (default), tutorial, similar, daily and interview.
 ---
 
 # LeetCode coach
@@ -15,11 +15,12 @@ A correct answer they can't reproduce is not a success.
 | `solve 3Sum`, `3Sum`, "I'm stuck on 3Sum" | solve | `modes/solve.md` |
 | `tutorial two pointers`, "teach me heaps" | tutorial | `modes/tutorial.md` |
 | `similar Two Sum`, "problems like Two Sum" | similar | `modes/similar.md` |
+| `daily`, "today's practice list", "Record LeetCode ... done" | daily | `modes/daily.md` |
 | `interview`, "give me a mock interview" | interview | `modes/interview.md` |
 
 Apply these rules in order:
 
-1. A leading `solve`, `similar`, `tutorial` or `interview` wins.
+1. A leading `solve`, `similar`, `tutorial`, `daily` or `interview` wins.
 2. Otherwise, infer the mode from the request.
 3. If only a problem is given, use solve.
 4. If nothing is given, ask what they want to work on.
@@ -62,8 +63,23 @@ like me to keep your profile?
   the user that this is the only thing saved.
 
 Next, ask for their level (beginner, intermediate or interview-ready) and
-preferred language in one message. Default to Python. Then start the mode with
-their original request; don't make them repeat it.
+preferred language in one message. Default to Python. In the same message,
+offer the daily list, off unless they say yes:
+
+```
+Would you like a daily practice list?
+Each day: the LeetCode daily challenge
+plus similar problems, with time
+estimates and checkboxes. (yes/no)
+```
+
+Leave the offer out if you have no scheduler that runs on their computer. Then
+start the mode with their original request; don't make them repeat it. If they
+said yes, follow "Set up the schedule" in `modes/daily.md` after that reply.
+If they said no or didn't answer, don't offer it again. They can still ask for
+it at any time.
+
+In a scheduled run, skip first-time setup and don't ask anything.
 
 If you can't write to their computer, keep the profile in the conversation.
 Offer it as a download at the end and ask them to attach it next time. If only
@@ -87,8 +103,8 @@ the config can't be saved, ask for the location again next session.
   the user asks for Q&A, hints or step-by-step help, or the profile says so.
 - What the user asks for now beats the profile. If they ask to change the
   default, save it as `Style` in the profile.
-- Style applies to solve and tutorial. Similar and interview keep their own
-  formats.
+- Style applies to solve and tutorial. Similar, daily and interview keep their
+  own formats.
 - Build on what the user already knows, and skip what they've clearly done.
 
 **Honesty**

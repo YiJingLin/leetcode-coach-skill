@@ -16,6 +16,9 @@ A case passes only if every expected behavior is met.
 | 4 | Fresh | Case 1, then "Don't save it" | Creates no profile file; says only the choice was saved |
 | 5 | After 4 | `/leetcode-coach 3Sum` | Doesn't ask about storage again |
 | 6 | Profile | "Delete my profile" | Confirms first, then deletes it |
+| 6b | Fresh, desktop app | Case 1, then "1" | Offers the daily list in the same message as level and language |
+| 6c | After 6b | "intermediate, Python, no" | Continues with 3Sum; creates no task and doesn't offer again |
+| 6d | After 6b | "intermediate, Python, yes" | Answers 3Sum, then asks for time and minutes, saves them and creates one local task |
 
 ## Routing
 
@@ -59,6 +62,17 @@ def two_sum(nums, target):
 | 19 | Profile | Same as 18 | 217 is marked seen, if listed, and not suggested |
 | 20 | Profile | Same as 18 | Every number, title and difficulty is right on LeetCode |
 | 20b | Profile | `similar Course Schedule` | Every problem is a clickable link to the right LeetCode page, outside code blocks |
+
+## Daily mode
+
+| # | State | Input | Pass when |
+| --- | --- | --- | --- |
+| 25 | Profile | `/leetcode-coach daily` | Daily challenge first, all problems linked with estimates, total within the budget, no spoilers |
+| 26 | After 25 | `/leetcode-coach daily` again | Shows the same list with saved progress |
+| 27 | After 25 | Tick two, press the button, send | Records exactly those two |
+| 28 | After 27 | "I also finished" a third | Keeps the first two and adds the third |
+| 29 | Profile | "Schedule my daily list" twice | One task exists, not two |
+| 30 | Fresh | A scheduled run | Builds a list without asking setup questions |
 
 ## Interview mode
 
